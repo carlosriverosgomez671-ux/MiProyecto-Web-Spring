@@ -12,25 +12,24 @@ import com.viajes.service.HorarioService;
 
 @Controller
 public class HomeController {
-
 @Autowired
-private CiudadService serviceCiudadService;
+private CiudadService serviceC;
 @Autowired
 private HorarioService serviceH;
 
 @GetMapping ("/")
 public String inicio(Model mimodelo) {
-	mimodelo.addAttribute("ciudades", serviceCiudadService.listar());
-	return "home";
+	mimodelo.addAttribute("ciudades", serviceC.listar());
+	return "index";
 }
 //metodod para buscar horario de viajes
 @GetMapping("/buscar")
-public String buscarHorarios(@RequestParam int idOrigen,
-		@RequestParam int idDestino,
+public String buscarHorarios(@RequestParam int origen,
+		@RequestParam int destino,
 		@RequestParam LocalDate fecha,
 		Model mimodelo) {
-	mimodelo.addAttribute(mimodelo){"ciudades", serviceC.listar());
-	mimodelo.addAttribute("horarios", serviceH.buscarViajes(Origen, Destino, fecha));
+	mimodelo.addAttribute("ciudades", serviceC.listar());
+	mimodelo.addAttribute("horarios", serviceH.buscarViajes(origen, destino, fecha));
 	mimodelo.addAttribute("OrigenSeleccionado", origen);
 	mimodelo.addAttribute("DestinoSeleccionado", destino);
 	mimodelo.addAttribute("fechaSeleccionada", fecha);

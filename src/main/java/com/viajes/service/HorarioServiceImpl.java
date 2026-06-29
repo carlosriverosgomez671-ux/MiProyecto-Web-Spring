@@ -39,4 +39,10 @@ public class HorarioServiceImpl implements HorarioService {
 			repoHorario.save(horario);
 		}
 	}
+
+	@Override
+	public List<Horario> buscarViajes(int Origen, int Destino, LocalDate fecha) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }
